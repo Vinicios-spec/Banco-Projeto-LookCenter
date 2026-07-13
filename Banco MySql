@@ -1,0 +1,1262 @@
+-- MySQL Workbench Forward Engineering
+
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
+-- -----------------------------------------------------
+-- Schema mydb
+-- -----------------------------------------------------
+-- -----------------------------------------------------
+-- Schema lookcenter
+-- -----------------------------------------------------
+
+-- -----------------------------------------------------
+-- Schema lookcenter
+-- -----------------------------------------------------
+CREATE SCHEMA IF NOT EXISTS `lookcenter` DEFAULT CHARACTER SET utf8mb4 ;
+USE `lookcenter` ;
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`categorias`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`categorias` (
+  `id` INT(4) NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(255) NOT NULL,
+  `sigla` CHAR(3) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+AUTO_INCREMENT = 5
+DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO `categorias` VALUES (1,'Bermudas','BER'),(2,'Calças','CAL'),(3,'Camisas','CAM'),(4,'Moletons','MOL');
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`niveis`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`niveis` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(45) NOT NULL,
+  `sigla` CHAR(3) NOT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB
+AUTO_INCREMENT = 7
+DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO `niveis` VALUES (1,'Administrador','adm'),(2,'Cliente','cli'),(3,'Caixa','cxa'),(4,'Gerente','ger'),(5,'Vendedor','vnd'),(6,'Entregador','ent');
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`usuarios`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`usuarios` (
+  `id` INT(4) NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(60) NOT NULL,
+  `email` VARCHAR(60) NOT NULL,
+  `senha` VARCHAR(255) NOT NULL,
+  `nivel_id` INT(11) NOT NULL,
+  `ativo` BIT (1) NOT NULL DEFAULT b'1',
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `email_UNIQUE` (`email` ASC) VISIBLE,
+  INDEX `fk_usuarios_niveis1_idx` (`nivel_id` ASC) VISIBLE,
+  CONSTRAINT `fk_usuarios_niveis1`
+    FOREIGN KEY (`nivel_id`)
+    REFERENCES `lookcenter`.`niveis` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO `usuarios` VALUES (1,'vinicios','vinimariobros@gmail.com','123456',2,_binary ''),
+(2,'joao','joao@gmail.com','123456',2,_binary ''),
+(3,'maria','maria@gmail.com','123456',2,_binary ''),
+(4,'pedro','pedro@gmail.com','123456',2,_binary ''),
+(5,'ana','ana@gmail.com','123456',2,_binary ''),
+(6,'carlos','carlos@gmail.com','123456',2,_binary ''),
+(7,'julia','julia@gmail.com','123456',2,_binary ''),
+(8,'lucas','lucas@gmail.com','123456',2,_binary ''),
+(9,'fernanda','fernanda@gmail.com','123456',2,_binary ''),
+(10,'rafael','rafael@gmail.com','123456',2,_binary ''),
+(11,'beatriz','beatriz@gmail.com','123456',2,_binary ''),
+(12,'gabriel','gabriel@gmail.com','123456',2,_binary ''),
+(13,'amanda','amanda@gmail.com','123456',2,_binary ''),
+(14,'matheus','matheus@gmail.com','123456',2,_binary ''),
+(15,'larissa','larissa@gmail.com','123456',2,_binary ''),
+(16,'bruno','bruno@gmail.com','123456',2,_binary ''),
+(17,'camila','camila@gmail.com','123456',2,_binary ''),
+(18,'felipe','felipe@gmail.com','123456',2,_binary ''),
+(19,'patricia','patricia@gmail.com','123456',2,_binary ''),
+(20,'leonardo','leonardo@gmail.com','123456',2,_binary ''),
+(21,'isabela','isabela@gmail.com','123456',2,_binary ''),
+(22,'thiago','thiago@gmail.com','123456',2,_binary ''),
+(23,'gabriela','gabriela@gmail.com','123456',2,_binary ''),
+(24,'vinicius2','vinicius2@gmail.com','123456',2,_binary ''),
+(25,'rodrigo','rodrigo@gmail.com','123456',2,_binary ''),
+(26,'mariana','mariana@gmail.com','123456',2,_binary ''),
+(27,'gustavo','gustavo@gmail.com','123456',2,_binary ''),
+(28,'aline','aline@gmail.com','123456',2,_binary ''),
+(29,'diego','diego@gmail.com','123456',2,_binary ''),
+(30,'renata','renata@gmail.com','123456',2,_binary ''),
+(31,'henrique','henrique@gmail.com','123456',2,_binary ''),
+(32,'carolina','carolina@gmail.com','123456',2,_binary ''),
+(33,'eduardo','eduardo@gmail.com','123456',2,_binary ''),
+(34,'bianca','bianca@gmail.com','123456',2,_binary ''),
+(35,'murilo','murilo@gmail.com','123456',2,_binary ''),
+(36,'leticia','leticia@gmail.com','123456',2,_binary '');
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`clientes`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`clientes` (
+  `id` INT(4) NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(100) NOT NULL,
+  `cpf` CHAR(11) NOT NULL,
+  `telefone` CHAR(14) NOT NULL NULL DEFAULT NULL,
+  `email` VARCHAR(60) NOT NULL,
+  `data_nasc` DATE NULL NOT NULL,
+  `data_cad` DATE NOT NULL,
+  `ativo` BIT(1) NULL DEFAULT NULL,
+  `usuario_id` INT(4) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `cpf_UNIQUE` (`cpf` ASC) VISIBLE,
+  UNIQUE INDEX `email_UNIQUE` (`email` ASC) VISIBLE,
+  INDEX `fk_table1_usuario` (`usuario_id` ASC) VISIBLE,
+  CONSTRAINT `fk_table1_usuario`
+    FOREIGN KEY (`usuario_id`)
+    REFERENCES `lookcenter`.`usuarios` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO `clientes` VALUES (1,'Larissa Silva','27857028835','2979802917','larissa.silva0@cliente.com','2007-12-21','2026-01-26',_binary '',1),
+(2,'Paula Oliveira','26081942863','8519377334','paula.oliveira1@cliente.com','2002-10-21','2026-01-26',_binary '',2),
+(3,'Julia Ribeiro','79252267436','8532384467','julia.ribeiro2@cliente.com','2008-10-08','2026-01-26',_binary '',3),
+(4,'Tiago Lima','18842740124','7047977519','tiago.lima3@cliente.com','2005-06-07','2026-01-26',_binary '',4),
+(5,'Otávio Souza','92060897118','2090482033','otávio.souza4@cliente.com','2003-10-20','2026-01-26',_binary '',5),
+(6,'Carlos Carvalho','47381473035','6544378695','carlos.carvalho5@cliente.com','2001-04-09','2026-01-26',_binary '',6),
+(7,'Carlos Oliveira','85294242523','9093954022','carlos.oliveira6@cliente.com','2009-01-19','2026-01-26',_binary '',7),
+(8,'Daniela Martins','15390369179','6583409527','daniela.martins7@cliente.com','2008-03-10','2026-01-26',_binary '',8),
+(9,'Carlos Martins','24949354269','5957437383','carlos.martins8@cliente.com','2001-04-10','2026-01-26',_binary '',9),
+(10,'Tiago Lima','46953532087','2537583317','tiago.lima9@cliente.com','2008-04-26','2026-01-26',_binary '',10),
+(11,'Viviane Oliveira','13089652547','6407548296','viviane.oliveira10@cliente.com','2003-05-20','2026-01-26',_binary '',11),
+(12,'Carlos Dias','47004278227','5380541224','carlos.dias11@cliente.com','2002-10-23','2026-01-26',_binary '',12),
+(13,'Kaio Lima','14839355104','2028774751','kaio.lima12@cliente.com','2005-02-23','2026-01-26',_binary '',13),
+(14,'Daniela Martins','45048419333','8028244720','daniela.martins13@cliente.com','2004-11-06','2026-01-26',_binary '',14),
+(15,'Kaio Lima','45348032897','5060940120','kaio.lima14@cliente.com','2009-01-07','2026-01-26',_binary '',15),
+(16,'Paula Carvalho','70463217727','2187658055','paula.carvalho15@cliente.com','2010-03-26','2026-01-26',_binary '',16),
+(17,'Sara Carvalho','19578988970','5541863649','sara.carvalho16@cliente.com','2007-01-03','2026-01-26',_binary '',17),
+(18,'Marcos Dias','89112996863','5926892451','marcos.dias17@cliente.com','2009-03-23','2026-01-26',_binary '',18),
+(19,'Rafael Dias','98422701654','3202936416','rafael.dias18@cliente.com','2004-12-26','2026-01-26',_binary '',19),
+(20,'Eduardo Souza','21182159596','6916212749','eduardo.souza19@cliente.com','2002-06-07','2026-01-26',_binary '',20),
+(21,'Otávio Pereira','80044551159','6694048773','otávio.pereira20@cliente.com','2005-08-27','2026-01-26',_binary '',21),
+(22,'Helena Souza','82549512218','1679170002','helena.souza21@cliente.com','2008-08-18','2026-01-26',_binary '',22),
+(23,'Ana Carvalho','57201544570','7912755125','ana.carvalho22@cliente.com','2009-03-23','2026-01-26',_binary '',23),
+(24,'Larissa Pereira','85230327693','4695370680','larissa.pereira23@cliente.com','2011-10-08','2026-01-26',_binary '',24),
+(25,'Lucas Almeida','31584726910','4198765432','lucas.almeida24@cliente.com','2001-04-15','2026-01-26',_binary '',24),
+(26,'Mariana Costa','52719468320','1198456123','mariana.costa25@cliente.com','2004-09-28','2026-01-26',_binary '',23),
+(27,'Felipe Santos','68493127584','2199786541','felipe.santos26@cliente.com','2001-12-03','2026-01-26',_binary '',22),
+(28,'Camila Ferreira','29384756190','3198456789','camila.ferreira27@cliente.com','2007-06-17','2026-01-26',_binary '',21),
+(29,'Bruno Gomes','74195286315','5199345678','bruno.gomes28@cliente.com','2009-01-11','2026-01-26',_binary '',20),
+(30,'Patrícia Rocha','85617394208','6199876543','patricia.rocha29@cliente.com','2002-08-05','2026-01-26',_binary '',19),
+(31,'Ricardo Mendes','17059482631','7199456123','ricardo.mendes30@cliente.com','2003-03-22','2026-01-26',_binary '',18),
+(32,'Fernanda Alves','60382947156','8199781234','fernanda.alves31@cliente.com','2006-11-09','2026-01-26',_binary '',17),
+(33,'Gabriel Nunes','48271593604','9199345210','gabriel.nunes32@cliente.com','2005-07-30','2026-01-26',_binary '',16),
+(34,'Juliana Barbosa','91572638401','1199988776','juliana.barbosa33@cliente.com','2008-02-14','2026-01-26',_binary '',15),
+(35,'Renato Moreira','36825194702','2199123456','renato.moreira34@cliente.com','2001-10-19','2026-01-26',_binary '',14),
+(36,'Aline Rodrigues','59481372650','3199765432','aline.rodrigues35@cliente.com','2006-05-27','2026-01-26',_binary '',13);
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`enderecos`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`enderecos` (
+  `id_endereco` INT(11) NOT NULL AUTO_INCREMENT,
+  `cliente_id` INT(4) NOT NULL,
+  `cep` CHAR(8) NOT NULL,
+  `logradouro` VARCHAR(100) NOT NULL,
+  `numero` INT NOT NULL,
+  `complemento` VARCHAR(60) DEFAULT NULL,
+  `bairro` VARCHAR(60) NOT NULL,
+  `cidade` VARCHAR(60) NOT NULL,
+  `uf` CHAR(2) NOT NULL,
+
+  PRIMARY KEY (`id_endereco`),
+
+  INDEX `fk_table1_clientes_idx` (`cliente_id`),
+
+  CONSTRAINT `fk_table1_clientes`
+    FOREIGN KEY (`cliente_id`)
+    REFERENCES `lookcenter`.`clientes` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION
+)
+ENGINE=InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `enderecos` VALUES (1,1,'88481753','Rua Martins','396','Torre 2 Apartamento 38','Centro','São Paulo','SP'),(2,2,'64054321','Rua Pereira','850','Torre 3 Apartemento 21','Centro','São Paulo','SP'),
+(3,3,'34459149','Rua Lima','720','','Centro','São Paulo','SP'),
+(4,4,'15260714','Rua Pereira','623','','Centro','São Paulo','SP'),
+(5,5,'75187054','Rua Dias','568','','Centro','São Paulo','SP'),
+(6,6,'82651606','Rua Giovanni Quadri','332','','Centro','São Paulo','SP'),
+(7,7,'29908392','Rua Nascer do Sol','930','','Centro','São Paulo','SP'),
+(8,8,'44656631','Rua Martins','157','Torre 2 Apartamento 1020','Centro','São Paulo','SP'),
+(9,9,'79595436','Rua Gomes','103','','Centro','São Paulo','SP'),
+(10,10,'48275601','Rua Oliveira','207','','Centro','São Paulo','SP'),
+(11,11,'45393343','Rua Agrimensor Sugaya','669','Torre 1 Apartamento 58','Centro','São Paulo','SP'),
+(12,12,'67914928','Rua Itaquera','888','','Centro','São Paulo','SP'),
+(13,13,'52313755','Rua Sâo joão','846','Torre 5 Apartamento 92','Centro','São Paulo','SP'),
+(14,14,'88965265','Rua Iguarapé','28','','Centro','São Paulo','SP'),
+(15,15,'97286160','Rua Souza','772','Torre 4 Apartamento 1038','Centro','São Paulo','SP'),
+(16,16,'89731500','Rua Paulistinha','602','','Centro','São Paulo','SP'),
+(17,17,'73311727','Rua Silva','834','Torre 2 Apartamento 21','Centro','São Paulo','SP'),
+(18,18,'30779939','Rua Conto de Areia','527','','Centro','São Paulo','SP'),
+(19,19,'96106601','Rua Jua Mirin','119','','Centro','São Paulo','SP'),
+(20,20,'88042727','Rua Gomes','3','','Centro','São Paulo','SP'),
+(21,21,'10519650','Rua Nova Missão','264','Torre 1 Apartamento 14','Centro','São Paulo','SP'),
+(22,22,'50756547','Rua Carvalho','903','','Centro','São Paulo','SP'),
+(23,23,'20352840','Rua 25 de Março','397','','Centro','São Paulo','SP'),
+(24,24,'51088742','Rua Senac','406','Instituição Educacional Senac','Centro','São Paulo','SP'),
+(25,25,'02245080','Rua Voluntários da Pátria','145','','Santana','São Paulo','SP'),
+(26,26,'05001000','Rua Clélia','278','','Lapa','São Paulo','SP'),
+(27,27,'05016000','Rua Guaicurus','612','Torre 5 Apartamento 12','Lapa','São Paulo','SP'),
+(28,28,'04101000','Rua Vergueiro','490','','Vila Mariana','São Paulo','SP'),
+(29,29,'01415000','Alameda Santos','831','','Jardins','São Paulo','SP'),
+(30,30,'01501000','Rua da Mooca','125','','Mooca','São Paulo','SP'),
+(31,31,'03012000','Rua Serra de Bragança','754','Torre 3 Apartamento 67','Tatuapé','São Paulo','SP'),
+(32,32,'03402000','Rua Apucarana','389','','Tatuapé','São Paulo','SP'),
+(33,33,'04266000','Rua Bom Pastor','901','','Ipiranga','São Paulo','SP'),
+(34,34,'04094050','Rua Domingos de Morais','247','','Vila Mariana','São Paulo','SP'),
+(35,35,'05435000','Rua Teodoro Sampaio','568','','Pinheiros','São Paulo','SP'),
+(36,36,'04708000','Rua Joaquim Nabuco','413','Torre 1 Apartamento 83','Santo Amaro','São Paulo','SP');
+-- -----------------------------------------------------
+-- Table `lookcenter`.`entrega`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`entrega` (
+  `id_entrega` INT(4) NOT NULL AUTO_INCREMENT,
+  `tipoEntrega` VARCHAR(50) NOT NULL,
+  `prazo` INT(4) NOT NULL,
+  `status` VARCHAR(30) NOT NULL,
+  `id_endereco` INT(11) NOT NULL,
+  PRIMARY KEY (`id_entrega`),
+
+  INDEX `fk_entrega_endereco_idx` (`id_endereco`),
+
+  CONSTRAINT `fk_entrega_endereco`
+    FOREIGN KEY (`id_endereco`)
+    REFERENCES `lookcenter`.`enderecos` (`id_endereco`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION
+)
+ENGINE=InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `entrega` VALUES 
+(1,'Motoboy',4,'Pendente',1),
+(2,'Motoboy',3,'A caminho',2),
+(3,'Motoboy',2,'Entregue',3),
+(4,'Retirada na loja',0,'Retirado',4),
+(5,'Motoboy',5,'Pendente',5),
+(6,'Motoboy',1,'A caminho',6),
+(7,'Motoboy',2,'Pendente',7),
+(8,'Motoboy',7,'A caminho',8),
+(9,'Retirada na loja',0,'Retirado',9),
+(10,'Retirada na loja',0,'Retirado',10),
+(11,'Motoboy',1,'Pendente',11),
+(12,'Motoboy',3,'Entregue',12),
+(13,'Motoboy',6,'A caminho',13),
+(14,'Motoboy',2,'Pendente',14), 
+(15,'Retirada na loja',0,'Retirado',15),
+(16,'Motoboy',4,'Entregue',16),
+(17,'Motoboy',1,'A caminho',17),
+(18,'Motoboy',5,'A caminho',18),
+(19,'Motoboy',2,'Entregue',19),
+(20,'Retirada na loja',0,'Retirado',20),
+(21,'Motoboy',2,'Pendente',21),
+(22,'Motoboy',7,'Entregue',22),
+(23,'Motoboy',2,'Pendente',23),
+(24,'Motoboy',2,'A caminho',24),
+(25,'Motoboy',3,'Entregue',25),
+(26,'Motoboy',6,'A caminho',26),
+(27,'Motoboy',2,'Pendente',27),
+(28,'Retirada na loja',0,'Retirado',28),
+(29,'Motoboy',4,'Entregue',29),
+(30,'Motoboy',1,'A caminho',30),
+(31,'Motoboy',5,'A caminho',31),
+(32,'Motoboy',2,'Entregue',32),
+(33,'Retirada na loja',0,'Retirado',33),
+(34,'Motoboy',2,'Pendente',34),
+(35,'Motoboy',7,'Entregue',35),
+(36,'Motoboy',2,'Pendente',36);
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`tamanho`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`tamanhos` (
+    `id` INT(4) NOT NULL AUTO_INCREMENT,
+    `modelo` VARCHAR(50) NOT NULL,
+    `quantidade` INT NOT NULL,
+    `id_produto` INT(4) NOT NULL,
+
+    PRIMARY KEY (`id`),
+    UNIQUE INDEX `idTamanho_UNIQUE` (`id` ASC) VISIBLE,
+    INDEX `fk_Tamanho_Produto1_idx` (`id_produto` ASC) VISIBLE,
+
+    CONSTRAINT `fk_Tamanho_Produto1`
+        FOREIGN KEY (`id_produto`)
+        REFERENCES `lookcenter`.`produtos` (`id_produto`)
+        ON DELETE NO ACTION
+        ON UPDATE NO ACTION
+)
+ENGINE = InnoDB
+AUTO_INCREMENT = 109
+DEFAULT CHARACTER SET = utf8mb4;
+INSERT INTO `tamanhos` VALUES (1,'P',10,1),(2,'M',8,1),(3,'G',3,1),
+(4,'P',10,2),(5,'M',8,2),(6,'G',3,2),
+(7,'P',10,3),(8,'M',8,3),(9,'G',3,3),
+(10,'P',10,4),(11,'M',8,4),(12,'G',3,4),
+(13,'P',10,5),(14,'M',8,5),(15,'G',3,5),
+(16,'P',10,6),(17,'M',8,6),(18,'G',3,6),
+(19,'P',10,7),(20,'M',8,7),(21,'G',3,7),
+(22,'P',10,8),(23,'M',8,8),(24,'G',3,8),
+(25,'P',10,9),(26,'M',8,9),(27,'G',3,9),
+(28,'P',10,10),(29,'M',8,10),(30,'G',3,10),
+(31,'P',10,11),(32,'M',8,11),(33,'G',3,11),
+(34,'P',10,12),(35,'M',8,12),(36,'G',3,12),
+(37,'P',10,13),(38,'M',8,13),(39,'G',3,13),
+(40,'P',10,14),(41,'M',8,14),(42,'G',3,14),
+(43,'P',10,15),(44,'M',8,15),(45,'G',3,15),
+(46,'P',10,16),(47,'M',8,16),(48,'G',3,16),
+(49,'P',10,17),(50,'M',8,17),(51,'G',3,17),
+(52,'P',10,18),(53,'M',8,18),(54,'G',3,18),
+(55,'P',10,19),(56,'M',8,19),(57,'G',3,19),
+(58,'P',10,20),(59,'M',8,20),(60,'G',3,20),
+(61,'P',10,21),(62,'M',8,21),(63,'G',3,21),
+(64,'P',10,22),(65,'M',8,22),(66,'G',3,22),
+(67,'P',10,23),(68,'M',8,23),(69,'G',3,23),
+(70,'P',10,24),(71,'M',8,24),(72,'G',3,24),
+(73,'P',10,25),(74,'M',8,25),(75,'G',3,25),
+(76,'P',10,26),(77,'M',8,26),(78,'G',3,26),
+(79,'P',10,27),(80,'M',8,27),(81,'G',3,27),
+(82,'P',10,28),(83,'M',8,28),(84,'G',3,28),
+(85,'P',10,29),(86,'M',8,29),(87,'G',3,29),
+(88,'P',10,30),(89,'M',8,30),(90,'G',3,30),
+(91,'P',10,31),(92,'M',8,31),(93,'G',3,31),
+(94,'P',10,32),(95,'M',8,32),(96,'G',3,32),
+(97,'P',10,33),(98,'M',8,33),(99,'G',3,33),
+(100,'P',10,34),(101,'M',8,34),(102,'G',3,34),
+(103,'P',10,35),(104,'M',8,35),(105,'G',3,35),
+(106,'P',10,36),(107,'M',8,36),(108,'G',3,36);        
+-- -----------------------------------------------------
+-- Table `lookcenter`.`produtos`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`produtos` (
+  `id_produto` INT(4) NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(50) NOT NULL,
+  `descricao` TEXT NOT NULL,
+  `preco` DECIMAL(10,2) NOT NULL,
+  `categoria_id` INT(4) NOT NULL,
+  `estoque_minimo` INT NOT NULL,
+  `desconto` DECIMAL(10,2) NULL DEFAULT NULL,
+  `data_cad` DATE NOT NULL,
+  `descontinuado` BIT(1) NULL DEFAULT b'1',
+  PRIMARY KEY (`id_produto`),
+  UNIQUE INDEX `idProduto_UNIQUE` (`id_produto` ASC) VISIBLE,
+  INDEX `fk_Produto_Categorias1_idx` (`categoria_id` ASC) VISIBLE,
+  CONSTRAINT `fk_Produto_Categorias1`
+    FOREIGN KEY (`categoria_id`)
+    REFERENCES `lookcenter`.`categorias` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARACTER SET = utf8mb4;
+
+
+INSERT INTO `produtos` VALUES (1,'Bermuda Streetwear Preta Apparel','Bermuda cargo preta de estilo streetwear, com modelagem solta e tecido leve. Possui estampa branca na perna e bolso lateral.',119.90,1,21,0.12,'2026-01-26',_binary ''),
+(2,'Bermuda Tribal Topside','Bermuda jeans cinza de modelagem larga estilo streetwear. Traz a escrita gangster \"Compton\" bordada no bolso traseiro e a logo \"C\" no bolso lateral.',130.20,1,21,0.03,'2026-01-26',_binary ''),
+(3,'Bermuda Cargo Jeans Off-White','Bermuda preta larga de tecido leve com bolso cargo. Destaca-se pelas estampas frontais brancas com traços marcantes e estilo gangster urbano.',110.00,1,21,0.12,'2026-01-26',_binary ''),
+(4,'Bermuda Jeans Baggy Black Acid','Bermuda cargo preta de estilo oversized com grandes estampas de traços tribais brancos na parte frontal e assinatura discreta no bolso traseiro.',125.30,1,21,0.10,'2026-01-26',_binary ''),
+(5,'Calça Jeans Baggy Clássica','Calça jeans bem larga (baggy) na cor off-white, com múltiplos bolsos cargo funcionais nas pernas, tiras com fivelas e costuras escuras contrastantes.',220.30,2,21,0.08,'2026-01-26',_binary ''),
+(6,'Calça Jeans Black Topside','Calça jeans com corte volumoso e caimento pesado em lavagem cinza-escura.',215.64,2,21,0.05,'2026-01-26',_binary ''),
+(7,'Calça Jeans Carpenter Light Blue','Calça jeans azul-clara tradicional de modelagem bem ampla, destacando-se pelo logotipo gótico \"Compton\" bordado em preto e branco no bolso traseiro.',230.98,2,21,0.05,'2026-01-26',_binary ''),
+(8,'Calça Jeans Tribal Blue','Calça jeans larga com lavagem preta estonada, linhas retas clássicas e pequenos detalhes com a tipografia branca da marca perto dos bolsos.',200.98,2,21,0.10,'2026-01-26',_binary ''),
+(9,'Calça Jeans Vintage','Calça jeans azul-clara estilo carpinteiro com lavagem vintage, caracterizada pelos painéis duplos de tecido costurados para reforço na parte frontal.',229.90,2,21,0.10,'2026-01-26',_binary ''),
+(10,'Calça Jeans Tribal','Calça jeans azul-média com modelagem bem folgada, estampada com uma grande arte tribal em tom azul-claro que percorre toda a lateral da perna.',189.90,2,21,0.08,'2026-01-26',_binary ''),
+(11,'Camisa Polo Jersey','Camisa polo estilo jersey branca com gola preta contrastante, estampa corrida de querubins em rosa e logotipo central preto.',179.90,3,21,0.09,'2026-01-26',_binary ''),
+(12,'Camisa Polo Jersey Dragon','Camisa polo estilo jersey branca com gola preta, estampa de fundo com dragões orientais cinzas e escritas marcantes em vermelho e preto.',159.90,3,21,0.04,'2026-01-26',_binary ''),
+(13,'Camisa Polo Tribal 1977','Camisa polo preta minimalista na frente com pequeno logo e uma grande estampa traseira em estilo tribal com a escrita \"TOPSIDE est. 1977\" em branco.',189.90,3,21,0.10,'2026-01-26',_binary ''),
+(14,'Camisa Graffit','Camiseta marrom escura lisa de modelagem streetwear, com uma pequena assinatura central no peito e uma estampa de pichação/tag branca vertical nas costas.',149.90,3,21,0.10,'2026-01-26',_binary ''),
+(15,'Camisa Compton','Camiseta preta com a palavra \"Compton\" no peito e estampa traseira expandida com uma grande cruz centralizada.',129.90,3,21,0.02,'2026-01-26',_binary ''),
+(16,'Camisa Dragon Cyber','Camiseta roxa vibrante com estampa lateral de dragão em tom sobre tom na frente e um grande gráfico abstrato/cyber com linhas vermelhas nas costas.',129.30,3,21,0.10,'2026-01-26',_binary ''),
+(17,'Camisa Skull','Camiseta preta com estampa frontal e traseira de um personagem com máscara tática/caveira, cercado por uma auréola de arame farpado e detalhes em vermelho.',159.90,3,21,0.08,'2026-01-26',_binary ''),
+(18,'Camisa Angel Black','Camiseta preta com um pequeno logo oval prateado no peito e uma grande estampa realista nas costas de um anjo/cupido arqueiro em cima de uma plataforma flutuante.',162.40,3,21,0.08,'2026-01-26',_binary ''),
+(19,'Camisa Graffit White','Camiseta preta com pequeno logo centralizado no peito e costas estampadas com caracteres orientais e pichações estilizadas em tinta branca escorrida.',189.90,3,21,0.05,'2026-01-26',_binary ''),
+(20,'Camisa Compton Black','Camiseta preta com design diferenciado onde a palavra \"Com\" começa na frente da barra e termina com \"pton\" cobrindo a parte traseira, em letras góticas brancas gigantes.',139.90,3,21,0.10,'2026-01-26',_binary ''),
+(21,'Moletom Patch Bear Black','Moletom canguru preto com capuz e cordão de ajuste. Apresenta uma modelagem oversized confortável e um pequeno patch bordado de urso no lado esquerdo do peito.',229.00,4,21,0.05,'2026-01-26',_binary ''),
+(22,'Moletom Patch Bear Red','Moletom canguru na cor vermelha (tom fechado/bordô) com capuz e cordões pretos contrastantes. patch de urso bordado no peito e caimento largo',199.67,4,21,0.08,'2026-01-26',_binary ''),
+(23,'Moletom White Skull','Moletom canguru branco com capuz e cordões pretos. Destaca-se pelas estampas em vermelho de espinhos e caveiras ao longo das mangas e por uma grande adaga com crânios estilizados cobrindo as costas.',209.00,4,21,0.04,'2026-01-26',_binary ''),
+(24,'Moletom TPSD','Moletom canguru preto com estampa centralizada \"TPSD\" sobreposta a uma cruz prateada/cinza no peito. A parte de trás traz a mesma identidade com a escrita \"TPSD\" gigante em letras brancas e um crucifixo trabalhado em tons de cinza.',189.90,4,21,0.15,'2026-01-26',_binary ''),
+(25,'Camisa Neymar Jr.','Camisa streetwear preta neymar jr.',159.99,3,21,0.10,'2026-01-26',_binary ''),
+(26,'Moletom Graffit Urbano','Moletom fechado (canguru) preto com uma estampa frontal centralizada em formato de tag de pichação/graffiti na cor branca. Visual de forte inspiração urbana clássica.',250.00,4,21,0.05,'2026-01-26',_binary ''),
+(27,'Calça Jeans Spider','Calça jeans de modelagem bem larga (baggy) em lavagem cinza estonada, O grande destaque é o bolso traseiro bordado com o desenho de uma teia de aranha em linhas brancas.',159.00,2,21,0.11,'2026-01-26',_binary ''),
+(28,'Bermuda Graffit Thunder','Bermuda jeans oversized (abaixo do joelho) em tom cinza escuro/grafite com detalhes frontais que imitam raios ou relâmpagos pintados em branco em ambas as pernas.',120.00,1,21,0.04,'2026-01-26',_binary ''),
+(29,'Calça Jeans Branca','Calça jeans de corte largo em tom branco estonado/off-white, apresentando puídos e rasgos discretos ao longo das pernas para um visual despojado.',170.00,2,21,0.03,'2026-01-26',_binary ''),
+(30,'Moletom TPSD Black','Moletom aberto com zíper (zip-up) preto. Possui o logotipo "TPSD" no peito ladeado por duas grandes estampas simétricas prateadas em estilo tribal futurista.',240.00,4,21,0.08,'2026-01-26',_binary ''),
+(31,'Calça Jeans Light Blue','Calça jeans de modelagem folgada em lavagem clara (light blue), com detalhes de rasgos e puídos na região dos joelhos e coxas.',155.00,2,21,0.09,'2026-01-26',_binary ''),
+(32,'Calça Jeans Rasgada','Calça jeans de modelagem folgada clara com detalhes de rasgos e puídos.',167.00,2,21,0.04,'2026-01-26',_binary ''),
+(33,'Bermuda Jeans Topside Cruz','Bermuda jeans larga grafite com estampa vertical em letras "Topside" na perna esquerda e duas cruzes estilizadas com brilhos/estrelas na perna direita.',190.00,1,21,0.08,'2026-01-26',_binary ''),
+(34,'Calça Jeans Baggy Classic','Calça jeans clássica de caimento bem amplo (skater/baggy) em lavagem azul claro uniforme, sem rasgos ou estampas, focando no caimento do tecido sobre o tênis.',190.00,2,21,0.03,'2026-01-26',_binary ''),
+(35,'Bermuda Jeans Gray','Bermuda de sarja/jeans leve na cor cinza escura estonada, com cós elástico franzido e cordão tático de ajuste na cintura para maior conforto.',140.00,1,21,0.08,'2026-01-26',_binary ''),
+(36,'Moletom TPSD Red And White','Moletom com zíper pesado na cor preta, trazendo as letras "TPSD" aplicadas no peito em formato gigante estilo universitário (varsity) vermelho e branco, além de cruzes vermelhas estampadas sequencialmente nas duas mangas.',240.00,4,21,0.05,'2026-01-26',_binary '');
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`estoques`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`estoques` (
+  `id` INT(4) NOT NULL AUTO_INCREMENT,
+  `id_produto` INT(4) NOT NULL,
+  `quantidade` INT(11) NOT NULL,
+  `data_ultimo_movimento` DATE NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_Estoque_Produto1_idx` (`id_produto` ASC) VISIBLE,
+  CONSTRAINT `fk_Estoque_Produto1`
+    FOREIGN KEY (`id_produto`)
+    REFERENCES `lookcenter`.`produtos` (`id_produto`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO `estoques` VALUES (1,1,22,'2026-01-26'),
+(2,2,21,'2026-01-26'),(3,3,24,'2026-01-26'),
+(4,4,26,'2026-01-26'),(5,5,28,'2026-01-26'),
+(6,6,19,'2026-01-26'),(7,7,18,'2026-01-26'),
+(8,8,21,'2026-01-26'),(9,9,23,'2026-01-26'),
+(10,10,26,'2026-01-26'),(11,11,28,'2026-01-26'),
+(12,12,25,'2026-01-26'),(13,13,27,'2026-01-26'),
+(14,14,32,'2026-01-26'),(15,15,18,'2026-01-26'),
+(16,16,24,'2026-01-26'),(17,17,26,'2026-01-26'),
+(18,18,20,'2026-01-26'),(19,19,25,'2026-01-26'),
+(20,20,29,'2026-01-26'),(21,21,30,'2026-01-26'),
+(22,22,24,'2026-01-26'),(23,23,17,'2026-01-26'),
+(24,24,24,'2026-01-26'),(25,25,26,'2026-01-26'),
+(26,26,27,'2026-01-26'),(27,27,23,'2026-01-26'),
+(28,28,25,'2026-01-26'),(29,29,27,'2026-01-26'),
+(30,30,27,'2026-01-26'),(31,31,22,'2026-01-26'),
+(32,32,25,'2026-01-26'),(33,33,28,'2026-01-26'),
+(34,34,24,'2026-01-26'),(35,35,23,'2026-01-26'),
+(36,36,26,'2026-01-26');
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`pedidos`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`pedidos` (
+  `id` INT(4) NOT NULL AUTO_INCREMENT,
+  `id_produto` INT(4) NOT NULL,
+  `cliente_id` INT(4) NOT NULL,
+  `data_pedido` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+  `status` BIT(1) NULL DEFAULT NULL,
+  `desconto` DECIMAL(10,2) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_Pedido_Produtos1_idx` (`id_produto` ASC) VISIBLE,
+  INDEX `fk_Pedido_Clientes1_idx` (`cliente_id` ASC) VISIBLE,
+  CONSTRAINT `fk_Pedido_Clientes1`
+    FOREIGN KEY (`cliente_id`)
+    REFERENCES `lookcenter`.`clientes` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT fk_Pedido_Produtos1
+    FOREIGN KEY (id_produto)
+    REFERENCES lookcenter.produtos (id_produto)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARACTER SET = utf8mb4;
+
+INSERT INTO `pedidos` VALUES (1,1,1,'2025-11-12 12:15:22',_binary '',0.12),
+(2,2,2,'2025-11-18 17:42:10',_binary '',0.03),
+(3,3,3,'2025-11-25 14:08:37',_binary '',0.12),
+(4,4,4,'2025-12-02 19:23:54',_binary '',0.10),
+(5,5,5,'2025-12-05 13:51:18',_binary '',0.08),
+(6,6,6,'2025-12-09 16:34:45',_binary '',0.05),
+(7,7,7,'2025-12-14 11:19:27',_binary '',0.05),
+(8,8,8,'2025-12-18 18:47:03',_binary '',0.10),
+(9,9,9,'2025-12-22 15:06:41',_binary '',0.10),
+(10,10,10,'2025-12-27 20:28:15',_binary '',0.08),
+(11,11,11,'2026-01-03 12:57:32',_binary '',0.09),
+(12,12,12,'2026-01-07 17:11:58',_binary '',0.04),
+(13,13,13,'2026-01-11 14:39:24',_binary '',0.10),
+(14,14,14,'2026-01-15 19:54:09',_binary '',0.10),
+(15,15,15,'2026-01-19 13:17:46',_binary '',0.02),
+(16,16,16,'2026-01-24 16:48:20',_binary '',0.10),
+(17,17,17,'2026-01-28 11:33:57',_binary '',0.08),
+(18,18,18,'2026-02-02 18:05:12',_binary '',0.08),
+(19,19,19,'2026-02-06 15:26:39',_binary '',0.05),
+(20,20,20,'2026-02-10 20:42:51',_binary '',0.10),
+(21,21,21,'2026-02-14 12:09:18',_binary '',0.05),
+(22,22,22,'2026-02-18 17:37:44',_binary '',0.08),
+(23,23,23,'2026-02-22 14:14:06',_binary '',0.04),
+(24,24,24,'2026-02-26 19:58:33',_binary '',0.15),
+(25,25,25,'2026-03-02 13:18:42',_binary '',0.10),
+(26,26,26,'2026-03-04 16:52:11',_binary '',0.05),
+(27,27,27,'2026-03-07 10:27:35',_binary '',0.12),
+(28,28,28,'2026-03-10 19:43:08',_binary '',0.08),
+(29,29,29,'2026-03-13 14:15:56',_binary '',0.15),
+(30,30,30,'2026-03-16 18:34:21',_binary '',0.04),
+(31,31,31,'2026-03-19 12:49:37',_binary '',0.09),
+(32,32,32,'2026-03-22 17:08:44',_binary '',0.06),
+(33,33,33,'2026-03-25 15:56:12',_binary '',0.10),
+(34,34,34,'2026-03-28 20:11:53',_binary '',0.07),
+(35,35,35,'2026-03-30 11:39:28',_binary '',0.03),
+(36,36,36,'2026-04-02 16:47:19',_binary '',0.12);
+
+
+-- -----------------------------------------------------
+-- Table `lookcenter`.`itempedido`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lookcenter`.`itempedido` (
+  `id` INT(4) NOT NULL AUTO_INCREMENT,
+  `pedido_id` INT(11) NOT NULL,
+  `id_produto` INT(11) NOT NULL,
+  `preco` DECIMAL(10,2) NOT NULL,
+  `quantidade` INT NOT NULL,
+  `desconto` DECIMAL(10,2) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_ItemPedido_Pedido1_idx` (`pedido_id` ASC) VISIBLE,
+  INDEX `fk_ItemPedido_Produto1_idx` (`id_produto` ASC) VISIBLE,
+  CONSTRAINT `fk_ItemPedido_Pedido1`
+    FOREIGN KEY (`id_produto`)
+    REFERENCES `lookcenter`.`pedidos` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_ItemPedido_Produto1`
+    FOREIGN KEY (`id_produto`)
+    REFERENCES `lookcenter`.`produtos` (`id_produto`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB
+AUTO_INCREMENT = 37
+DEFAULT CHARACTER SET = utf8mb4;
+
+
+INSERT INTO `itempedido` VALUES (1,1,1,119.90,22.00,0.12),
+(2,2,2,130.20,21.00,0.03),
+(3,3,3,110.00,24.00,0.12),
+(4,4,4,125.30,26.00,0.10),
+(5,5,5,220.30,19.00,0.08),
+(6,6,6,215.64,18.00,0.05),
+(7,7,7,230.98,21.00,0.05),
+(8,8,8,200.98,23.00,0.10),
+(9,9,9,229.90,26.00,0.10),
+(10,10,10,189.90,28.00,0.08),
+(11,11,11,179.90,25.00,0.09),
+(12,12,12,159.90,27.00,0.04),
+(13,13,13,189.90,32.00,0.10),
+(14,14,14,149.90,18.00,0.10),
+(15,15,15,129.90,24.00,0.02),
+(16,16,16,129.30,26.00,0.10),
+(17,17,17,159.90,20.00,0.08),
+(18,18,18,162.40,25.00,0.08),
+(19,19,19,189.90,29.00,0.05),
+(20,20,20,139.90,30.00,0.10),
+(21,21,21,229.00,24.00,0.05),
+(22,22,22,199.67,17.00,0.08),
+(23,23,23,209.00,24.00,0.04),
+(24,24,24,189.90,29.00,0.15),
+(25,25,25,199.90,18.00,0.10),
+(26,26,26,149.90,22.00,0.05),
+(27,27,27,179.90,20.00,0.12),
+(28,28,28,169.90,24.00,0.08),
+(29,29,29,219.90,16.00,0.15),
+(30,30,30,159.90,28.00,0.04),
+(31,31,31,189.90,19.00,0.09),
+(32,32,32,139.90,25.00,0.06),
+(33,33,33,229.90,17.00,0.10),
+(34,34,34,209.90,21.00,0.07),
+(35,35,35,129.90,30.00,0.03),
+(36,36,36,249.90,15.00,0.12);
+
+
+USE `lookcenter` ;
+
+-- -----------------------------------------------------
+-- procedure sp_categoria_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_categoria_delete`(spid int)
+begin
+	delete from categorias
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_categoria_insert
+-- -----------------------------------------------------
+produtospedidos
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_categoria_insert`(spnome varchar(40), spsigla char(3))
+begin
+	insert into categorias
+    values(0,spnome,spsigla);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_categoria_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_categoria_update`(spid int, spnome varchar(40), spsigla char(3))
+begin
+	update categorias set nome = spnome, sigla = spsigla
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_cliente_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_cliente_delete`(spid int)
+begin
+	delete from clientes
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_cliente_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_cliente_insert`(
+spnome varchar(100), 
+spcpf char(11), 
+sptelefone char(14), 
+spemail varchar(60), 
+spdata_nasc date,
+spdata_cad date,
+spativo bit(1),
+spusuario_id int (4)
+)
+begin 
+	insert into clientes 
+    values (0,spnome, spcpf, sptelefone, spemail, spdata_nasc, spdata_cad,1, spusuario_id);
+    select  last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_cliente_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_cliente_update`(spid int, spnome varchar(100), sptelefone char(14), spemail varchar(60), spativo bit(1))
+BEGIN
+ update clientes set nome= spnome, telefone  = sptelefone,  email = spemail, ativo = spativo where id = spid; 
+END$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_endereco_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_endereco_delete`(spid_endereco int)
+begin
+delete from enderecos
+where id_endereco = spid_endereco;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_endereco_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_endereco_insert`(
+    spcliente_id int, 
+    spcep char(8), 
+    splogradouro varchar(100),
+    spnumero varchar(40),
+    spcomplemento varchar(60),
+    spbairro varchar(60),
+    spcidade varchar(60),
+    spuf char(2)
+    )
+begin
+		insert into enderecos 
+        values (0,spcliente_id, spcep, splogradouro, spnumero, spcomplemento, spbairro, spcidade, spuf);
+        select @@identity as id;
+    end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_endereco_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_endereco_update`(
+spid_endereco int,
+spcep char(8), 
+splogradouro varchar(100),
+spnumero varchar(40),
+spcomplemento varchar(60),
+spbairro varchar(60),
+spcidade varchar(60),
+spuf char(2))
+begin
+	 update enderecos set cep = spcep, 
+     logradouro = splogradouro, 
+     numero = spnumero, 
+	 complemento = spcomplemento, 
+	 bairro = spbairro, 
+	 cidade = spcidade, 
+	 uf = spuf
+	 where id_endereco = spid_endereco;
+ end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_estoque_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_estoque_delete`(spid int)
+begin
+	delete from estoques
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_estoque_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_estoque_insert`(
+	spproduto_id int,
+    spquantidade decimal(10,2),
+    spdata_ultimo_movimento timestamp
+)
+begin
+	insert into estoques
+	value(spproduto_id, spquantidade, spdata_ultimo_movimento, default);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_estoque_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_estoque_update`(
+	spid int,
+    spquantidade decimal(10,2)
+)
+begin
+    update estoques set quantidade = spquantidade
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_itempedido_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_itempedido_delete`(spid int)
+begin
+	delete from itempedido
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_itempedido_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_itempedido_insert`(sppedido_id int, spproduto_id int, sppreco decimal(10,2), spquantidade int, spdesconto decimal(10,2))
+begin
+	insert into itempedido
+    values (0, sppedido_id, spproduto_id, spquantidade, spdesconto);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_itempedido_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_itempedido_update`(spid int,spquantidade int, spdesconto decimal(10,2), sppreco decimal(10,2))
+begin
+	update itempedido set quantidade = spquantidade, preco = sppreco, desconto = spdesconto
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_nivel_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_nivel_insert`(
+	spnome varchar(45),
+    spsigla char(3)
+)
+begin 
+	insert into niveis 
+    values(0, spnome, spsigla);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_nivel_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_nivel_delete`(spid int)
+begin
+	delete from niveis
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_nivel_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_nivel_update`(spid int,spnome varchar(45), spsigla char(3))
+begin
+	update niveis set nome = spnome, sigla = spsigla
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+
+-- -----------------------------------------------------
+-- procedure sp_pedido_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_pedido_delete`(spid int)
+begin
+	delete from pedidos
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_pedido_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_pedido_insert`(spid_produto int, spcliente_id int, spdata_pedido timestamp, spstatus bit(1), spdesconto decimal(10,2))
+begin
+	insert into pedidos
+    values(0, spid_produto, spcliente_id, spdata_pedido, spstatus, spdesconto);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_pedido_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_pedido_update`(spid int, spstatus bit(1), spdesconto decimal(10,2))
+begin
+	update pedidos set status = spstatus, desconto = spdesconto
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_entrega_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_entrega_insert`(spid_entrega int, sptipoEntrega varchar(50), spprazo int(4), spstatus varchar(30), spid_endereco int(11))
+begin
+	insert into entrega
+    values(0, sptipoEntrega, spprazo, spstatus, spid_endereco);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_entrega_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_entrega_update`(spid_entrega int, sptipoEntrega varchar(50), spprazo int(4), spstatus varchar(30))
+begin
+	update entrega set tipoEntrega = sptipoEntrega, prazo = spprazo, status = spstatus
+    where id_entrega = spid_entrega;
+end$$
+
+DELIMITER ;
+
+
+-- -----------------------------------------------------
+-- procedure sp_entrega_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_entrega_delete`(spid_entrega int)
+begin
+	delete from entrega
+    where id_entrega = spid_entrega;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_produto_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_produto_insert`(
+spnome varchar (50),
+spdescricao text,
+sppreco decimal(10,2),
+spcategoria_id int,
+spestoque_minimo int,
+spdesconto decimal(10,2),
+spdata_cad date)
+begin
+	insert into produtos
+    values(
+    0,
+    spnome,
+    spdescricao,
+    sppreco, 
+    spcategoria_id, 
+    spestoque_minimo,
+    spdesconto,
+    spdata_cad,
+    default);
+    select last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_produto_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_produto_update`(
+spid_produto int,
+spnome varchar (50), 
+spdescricao text,
+sppreco decimal(10,2),
+spestoque_minimo int,
+spdesconto decimal(10,2))
+begin
+	update produtos set nome = spnome, descricao = spdescricao,
+    preco = sppreco, estoque_minimo = spestoque_minimo, desconto = spdesconto
+    where id_produto = spid_produto;
+end$$
+
+DELIMITER ;
+
+
+-- -----------------------------------------------------
+-- procedure sp_produto_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_produto_delete`(spid_produto int)
+begin
+	delete from produtos
+    where id_produto = spid_produto;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_tamanho_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_tamanho_delete`(spid int)
+begin
+	delete from tamanhos
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_tamanho_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_tamanho_insert`(
+spmodelo varchar(50), spquantidade int (11), spid_produto int(4))
+begin
+	insert into tamanhos 
+	values (0,spmodelo, spquantidade, spid_produto);
+    select id, modelo, quantidade, id_produto from tamanhos where id = last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_tamanho_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_tamanho_update`(spid int (4), spmodelo varchar (50), spquantidade int (11))
+begin
+	update tamanhos set modelo = spmodelo, quantidade = spquantidade
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_entrega_insert
+-- -----------------------------------------------------
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_entrega_insert`(
+spid_entrega int (4),
+sptipoEntrega varchar(50),
+spprazo int(4),
+spstatus varchar(30),
+spid_endereco int(11)
+)
+begin
+	insert into entrega
+    values (0,sptipoEntrega,spprazo,spstatus,spid_endereco);
+    select  last_insert_id();
+END
+DELIMITER ;
+
+
+-- -----------------------------------------------------
+-- procedure sp_entrega_delete
+-- -----------------------------------------------------
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_entrega_delete`(spid_entrega int)
+begin
+	delete from entrega
+    where id_entrega = spid_entrega;
+end
+DELIMITER;
+-- -----------------------------------------------------
+-- procedure sp_entrega_update
+-- -----------------------------------------------------
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_entrega_update`(
+	spid_entrega int (4),
+    sptipoEntrega varchar (50),
+    spprazo int (4),
+    spstatus varchar(30),
+    spid_endereco int(11)
+)
+BEGIN
+ update entrega set tipoEntrega = sptipoEntrega, prazo = spprazo, status = spstatus, id_endereco = spid_endereco
+ where id_entrega = spid_entrega;
+END
+DELIMITER ;
+-- -----------------------------------------------------
+-- procedure sp_usuario_delete
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_usuario_delete`(spid int)
+begin
+	delete from usuarios
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_usuario_insert
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_usuario_insert`(
+-- parâmetros da procedure
+spnome varchar(60), spemail varchar(60), spsenha varchar(255), spnivel int)
+begin
+	insert into usuarios 
+	values (0,spnome, spemail, spsenha, spnivel, default);
+    select id, nome, email, nivel_id from usuarios where id = last_insert_id();
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_usuario_update
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_usuario_update`(spid int (4), spnome varchar (60), spemail varchar(60), spsenha varchar(255), spativo bit(1))
+begin
+	update usuarios set nome = spnome, email = spemail, senha = spsenha, ativo = spativo
+    where id = spid;
+end$$
+
+DELIMITER ;
+
+-- -----------------------------------------------------
+-- procedure sp_venda_terminal
+-- -----------------------------------------------------
+
+DELIMITER $$
+USE `lookcenter`$$
+CREATE DEFINER=`root`@`%` PROCEDURE `sp_venda_terminal`(spusuario_id int,spcpf char(11))
+begin
+	insert pedidos values(0,spusuario_id,(select id from clientes where cpf = spcpf), default, 'A', 0);
+		insert itempedido values (
+			0,
+			last_insert_id(),
+			(select id from produtos ),
+            (select preco from produtos),
+            1,
+            0);
+	select * from itempedido where id = last_insert_id();
+end$$
+
+DELIMITER $$
+
+CREATE TRIGGER trigger_gera_estoque
+AFTER INSERT ON produtos
+FOR EACH ROW
+BEGIN
+    INSERT INTO estoques (
+        id_produto,
+        quantidade,
+        data_ultimo_movimento
+    )
+    VALUES (
+        NEW.id_produto,
+        0,
+        CURRENT_DATE()
+    );
+END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE TRIGGER trigger_baixa_estoque
+BEFORE INSERT ON itempedido
+FOR EACH ROW
+BEGIN
+    DECLARE v_quantidade INT;
+
+    SELECT quantidade
+    INTO v_quantidade
+    FROM estoques
+    WHERE id_produto = NEW.id_produto;
+
+    IF v_quantidade < NEW.quantidade THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Estoque insuficiente para realizar a venda.';
+    END IF;
+
+    UPDATE estoques
+    SET quantidade = quantidade - NEW.quantidade,
+        data_ultimo_movimento = CURRENT_DATE()
+    WHERE id_produto = NEW.id_produto;
+END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE TRIGGER trigger_cadastra_tamanho
+AFTER INSERT ON tamanhos
+FOR EACH ROW
+BEGIN
+    UPDATE estoques
+    SET quantidade = quantidade + NEW.quantidade,
+        data_ultimo_movimento = CURRENT_DATE()
+    WHERE id_produto = NEW.id_produto;
+END$$
+
+DELIMITER ;
+
+
+
+SET SQL_MODE=@OLD_SQL_MODE;
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
